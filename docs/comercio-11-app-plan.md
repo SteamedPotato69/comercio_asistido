@@ -26,7 +26,7 @@ Los códigos de la app (`APP-n`) se cruzan con las épicas del diseño (E1–E9)
 |---|---|---|---|
 | APP-0 Base y sesión | Proyecto Expo limpio, Firebase (paso 9 de la guía), modelo compartido, inicio de sesión, navegación por rol, selector de escenario | E1 (base) | Debe |
 | APP-1 Juego del personal | Misiones activas, reclamar, estado en vivo, marcador del equipo | E7 | Debe |
-| APP-2 Tablero en vivo y modo demo | Pantalla de proyector: clasificación, misiones, eventos y estado de los equipos; control del modo demo | E8 | Debe |
+| APP-2 Tablero en vivo y modo demo | Pantalla de proyector: clasificación, misiones, eventos y estado de los equipos; control del modo demo; plano de la maqueta que se enciende con cada evento | E8 | Debe (plano: Debería) |
 | APP-3 Caja y ventas | Abrir la venta en una caja, ver llegar las líneas NFC, agregar líneas manuales o por QR, cerrar y anular | E2, E4 | Debe (abrir, ver NFC, cerrar) / Debería (QR, anular) |
 | APP-4 Inventario | Stock y unidades en exhibición por escenario, entradas, conteo con QR, aprobación de ajustes | E1, E3, G2 | Debería |
 | APP-5 Alertas y dispositivos | Avisos de asistencia, manipulación, puerta, zona y batería; equipos caídos | E5 | Debería |
@@ -74,6 +74,9 @@ Formato: *Como <rol>, quiero <acción>, para <beneficio>*. Cada historia trae cr
   - CA: pantalla Control escribe `config/juego.modo` (`normal`/`demo`); confirma antes de cambiar; el reinicio sigue en `npm run reiniciar-juego` (el borde borra los puntos). · 1 h
 - **APP-2.6** (Debería) Como **admin**, quiero cambiar el `equipoEnTurno` de cada tienda, para atribuir el «turno sin quiebres». · 0,5 h
 - **APP-2.7** (Podría) Como **público**, quiero un QR en el tablero que abra la app web, para unirme desde mi celular. · 0,5 h
+- **APP-2.8** (Debería) Como **público**, quiero ver en el tablero un plano de las tres bases donde **se enciende el equipo que produjo cada evento** (T-E05 al pasar un producto, A-E01 al pulsar el botón), con su radio, para relacionar la pantalla con la maqueta que tengo enfrente.
+  - CA: plano 2D (SVG) de las 3 bases desde arriba, con la distribución del artefacto de la maqueta (`comercio-00` §0) y los códigos del catálogo §4d; cada evento ilumina su equipo unos segundos con el color de su radio; un equipo caído se ve en gris. Es la «fase 2 · escenarios vivos» del artefacto, llevada a la app sin three.js. · 2 h
+  - Si sobra tiempo después del 14: reutilizar el modelo 3D del artefacto (three.js) en la web.
 
 ### APP-3 · Caja y ventas (Debe en lo básico)
 - **APP-3.1** Como **personal**, quiero abrir una venta en la caja NFC de la tienda (T-E04), para que lo que pase por el lector se agregue solo.
@@ -133,4 +136,9 @@ Formato: *Como <rol>, quiero <acción>, para <beneficio>*. Cada historia trae cr
 | Dom 13 (laboratorio) | Lo **Debería** que quepa (APP-4, APP-5, APP-3.4) · APP-6.2–6.3 | Dos ensayos con cronómetro, uno solo con el simulador |
 | Lun 14 | — | Exposición |
 
-**Si no alcanza, se recorta en este orden:** APP-5 → APP-4 → APP-3.4/3.5 → APP-1.5 → APP-2.6/2.7. Lo mínimo para la exposición es APP-0, APP-1, APP-2.1–2.5, APP-3.1–3.3 y APP-6.1, con el borde y el simulador.
+**Si no alcanza, se recorta en este orden:** APP-5 → APP-4 → APP-3.4/3.5 → APP-1.5 → APP-2.6/2.7 → APP-2.8.
+
+## 7. Estado verificado (2026-12-10, en el repositorio)
+- `firebase/`: `tsc` sin errores; 19/19 pruebas.
+- `zigbee/borde-zigbee/`: `tsc` sin errores; 18/18 pruebas.
+- `app/`: la plantilla da 2 errores de `tsc` por los `.css` (`animated-icon.module.css`, `@/global.css`). Se debe a que falta `expo-env.d.ts`, que crea `npx expo start` y está en `.gitignore`; APP-0.1 los resuelve al limpiar la plantilla. Lo mínimo para la exposición es APP-0, APP-1, APP-2.1–2.5, APP-3.1–3.3 y APP-6.1, con el borde y el simulador.
