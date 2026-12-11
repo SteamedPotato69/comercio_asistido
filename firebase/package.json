@@ -1,0 +1,33 @@
+{
+  "name": "comercio-firebase",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Firebase del comercio asistido: reglas de Firestore, índices, siembra, cuentas, escritor del borde (Admin SDK) con bandeja de salida, y prueba en vivo.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "configurar": "tsx scripts/configurar.ts",
+    "login": "firebase login",
+    "desplegar": "firebase deploy --only firestore:rules,firestore:indexes",
+    "usuarios": "tsx scripts/usuarios.ts",
+    "sembrar": "tsx scripts/sembrar.ts",
+    "probar:vivo": "tsx scripts/probar_vivo.ts",
+    "estado": "tsx scripts/estado.ts",
+    "reiniciar-juego": "tsx scripts/reiniciar_juego.ts",
+    "hosting": "firebase deploy --only hosting",
+    "test": "node --import tsx --test test/*.test.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "firebase": "^13.5.0",
+    "firebase-admin": "^14.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "firebase-tools": "^15.39.0",
+    "tsx": "^4.23.0",
+    "typescript": "^7.0.0"
+  }
+}

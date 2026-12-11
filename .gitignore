@@ -1,0 +1,34 @@
+# Repositorio comercio_asistido. Cada paquete (firebase/, zigbee/, app/) trae además su propio .gitignore.
+node_modules/
+
+# Secretos: nunca aquí (viven en C:\dev\secretos)
+.env
+.env.local
+*.env
+*-firebase-adminsdk-*.json
+secret.yaml
+
+# Salidas y bases locales
+*/logs/*
+!*/logs/.gitkeep
+*.sqlite
+*.sqlite-*
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Expo
+.expo/
+dist/
+
+# Python (generadores de fabricacion/)
+__pycache__/
+*.pyc
+.venv/
+
+# Paquetes .zip de entrega: se regeneran desde out/
+fabricacion/**/_paquetes/
+
+# Claude Code (local de cada máquina)
+.claude/settings.local.json
+.claude/worktrees/

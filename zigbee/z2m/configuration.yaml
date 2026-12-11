@@ -1,0 +1,59 @@
+# Zigbee2MQTT — configuración de la maqueta de comercio asistido
+# Plantilla: instalar_z2m.ps1 la copia a C:\dev\zigbee2mqtt\data\configuration.yaml y pone el puerto COM.
+# Verificado contra Zigbee2MQTT 2.14.4 (CURRENT_VERSION = 5 en lib/util/settings.ts).
+# Después de copiarla, Zigbee2MQTT reescribe este archivo (claves generadas, sección devices).
+# Por eso la copia viva NO va al repositorio: tiene la clave de red.
+
+# Versión del esquema de configuración; la mantiene Zigbee2MQTT. No editar a mano.
+version: 5
+
+mqtt:
+  base_topic: zigbee2mqtt
+  # Usuario «z2m» de Mosquitto; los valores están en data\secret.yaml (fuera del repositorio).
+  server: '!secret.yaml server'
+  user: '!secret.yaml user'
+  password: '!secret.yaml password'
+  client_id: zigbee2mqtt-borde
+
+serial:
+  # Puerto del ZBDongle-E (Administrador de dispositivos → Puertos COM). Lo escribe instalar_z2m.ps1.
+  port: __PUERTO_COM__
+  # ZBDongle-E = Silicon Labs EFR32MG21 con EmberZNet → controlador «ember» (el «ezsp» está obsoleto).
+  adapter: ember
+  # El ZBDongle-E solo admite control de flujo por software: rtscts debe ser false.
+  rtscts: false
+
+advanced:
+  # Canal 25 (2475 MHz): queda por encima del Wi-Fi 11 y lejos del Wi-Fi 1 y 6. Ver comercio-07, §5.
+  # Es un canal ZLL (11, 15, 20, 25), que es lo que recomienda Zigbee2MQTT.
+  # Se fija ANTES de emparejar: cambiarlo después obliga a emparejar todo de nuevo.
+  channel: 25
+  # Claves e identificadores de red: Zigbee2MQTT los genera al primer arranque y los escribe aquí.
+  network_key: GENERATE
+  pan_id: GENERATE
+  ext_pan_id: GENERATE
+  log_level: info
+  log_output:
+    - console
+    - file
+  # Hora del último mensaje de cada equipo en sus mensajes (útil para el tablero y el monitor).
+  last_seen: ISO_8601
+
+availability:
+  enabled: true
+  active:
+    # Equipos con enchufe (la XIAO, router): se marcan caídos tras 1 min sin respuesta.
+    # 1 es el mínimo que acepta Zigbee2MQTT. NFR6 pide ≤ 30 s: con Zigbee no se alcanza (ver LEEME).
+    timeout: 1
+  passive:
+    # Equipos con pila: duermen y solo hablan al haber un evento o un reporte; 25 h es el valor por defecto.
+    timeout: 1500
+
+frontend:
+  enabled: true
+  # Solo desde el propio PC: en la exposición la red es compartida.
+  host: 127.0.0.1
+  port: 8080
+
+homeassistant:
+  enabled: false

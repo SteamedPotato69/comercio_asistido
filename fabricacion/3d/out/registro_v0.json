@@ -1,0 +1,211 @@
+[
+ {
+  "grupo": "props",
+  "pieza": "P1_cajita_te_cuerpo",
+  "uso": "producto 1:1 (balanza + caja NFC)",
+  "color": "blanco + etiqueta de papel",
+  "perfil": "0,20 Standard · 2 paredes · relleno 0 % · sin soportes",
+  "notas": "boca arriba",
+  "mm": [
+   45.0,
+   30.0,
+   60.0
+  ],
+  "vol_cm3": 8.43,
+  "g_macizo": 10.5,
+  "cerrada": true,
+  "una_pieza": true,
+  "cabe": true,
+  "apoyada": true
+ },
+ {
+  "grupo": "props",
+  "pieza": "P1_cajita_te_tapa",
+  "uso": "tapa a presión",
+  "color": "blanco + etiqueta de papel",
+  "perfil": "0,20 Standard · 3 paredes · sin soportes",
+  "notas": "techo en la cama",
+  "mm": [
+   45.0,
+   30.0,
+   6.2
+  ],
+  "vol_cm3": 2.44,
+  "g_macizo": 3.0,
+  "cerrada": true,
+  "una_pieza": true,
+  "cabe": true,
+  "apoyada": true
+ },
+ {
+  "grupo": "props",
+  "pieza": "P2_frasco_cuerpo",
+  "uso": "producto 1:1 (balanza + caja NFC)",
+  "color": "blanco + etiqueta de papel",
+  "perfil": "0,20 Standard · 2 paredes · relleno 0 % · sin soportes",
+  "notas": "boca arriba",
+  "mm": [
+   50.0,
+   50.0,
+   60.0
+  ],
+  "vol_cm3": 9.66,
+  "g_macizo": 12.0,
+  "cerrada": true,
+  "una_pieza": true,
+  "cabe": true,
+  "apoyada": true
+ },
+ {
+  "grupo": "props",
+  "pieza": "P2_frasco_tapa",
+  "uso": "tapa a presión",
+  "color": "blanco + etiqueta de papel",
+  "perfil": "0,20 Standard · 3 paredes · sin soportes",
+  "notas": "techo en la cama",
+  "mm": [
+   52.0,
+   52.0,
+   12.2
+  ],
+  "vol_cm3": 5.12,
+  "g_macizo": 6.4,
+  "cerrada": true,
+  "una_pieza": true,
+  "cabe": true,
+  "apoyada": true
+ },
+ {
+  "grupo": "props",
+  "pieza": "P3_jabon_cuerpo",
+  "uso": "producto 1:1 (balanza + caja NFC)",
+  "color": "blanco + etiqueta de papel",
+  "perfil": "0,20 Standard · 2 paredes · relleno 0 % · sin soportes",
+  "notas": "boca arriba",
+  "mm": [
+   60.0,
+   40.0,
+   25.0
+  ],
+  "vol_cm3": 6.31,
+  "g_macizo": 7.8,
+  "cerrada": true,
+  "una_pieza": true,
+  "cabe": true,
+  "apoyada": true
+ },
+ {
+  "grupo": "props",
+  "pieza": "P3_jabon_tapa",
+  "uso": "tapa a presión",
+  "color": "blanco + etiqueta de papel",
+  "perfil": "0,20 Standard · 3 paredes · sin soportes",
+  "notas": "techo en la cama",
+  "mm": [
+   60.0,
+   40.0,
+   6.2
+  ],
+  "vol_cm3": 4.0,
+  "g_macizo": 5.0,
+  "cerrada": true,
+  "una_pieza": true,
+  "cabe": true,
+  "apoyada": true
+ },
+ {
+  "grupo": "funcionales",
+  "pieza": "F1_soporte_celda",
+  "uso": "extremo fijo de la celda (estante)",
+  "color": "negro",
+  "perfil": "0,20 Standard · 4 paredes · relleno 40 % gyroid · sin soportes",
+  "notas": "4× tornillo: 2 M4 a la celda (desde abajo), 2 M3 a la tapa",
+  "mm": [
+   30.0,
+   44.0,
+   15.0
+  ],
+  "vol_cm3": 17.56,
+  "g_macizo": 21.8,
+  "cerrada": true,
+  "una_pieza": true,
+  "cabe": true,
+  "apoyada": true
+ },
+ {
+  "grupo": "funcionales",
+  "pieza": "F2_separador_bandeja",
+  "uso": "extremo libre de la celda → bandeja MDF",
+  "color": "negro",
+  "perfil": "0,20 Standard · 4 paredes · relleno 40 % gyroid · sin soportes",
+  "notas": "2 M4 desde arriba atraviesan bandeja + separador hasta la celda",
+  "mm": [
+   25.0,
+   18.7,
+   6.0
+  ],
+  "vol_cm3": 2.3,
+  "g_macizo": 2.9,
+  "cerrada": true,
+  "una_pieza": true,
+  "cabe": true,
+  "apoyada": true
+ },
+ {
+  "grupo": "funcionales",
+  "pieza": "F3_cuna_rc522",
+  "uso": "lector bajo la ventana de la caja NFC",
+  "color": "negro",
+  "perfil": "0,20 Standard · 2 paredes · relleno 10 % · sin soportes",
+  "notas": "pestañas de retención; sin tornillos en la placa",
+  "mm": [
+   63.5,
+   60.5,
+   10.0
+  ],
+  "vol_cm3": 3.8,
+  "g_macizo": 4.7,
+  "cerrada": true,
+  "una_pieza": true,
+  "cabe": true,
+  "apoyada": true
+ },
+ {
+  "grupo": "funcionales",
+  "pieza": "F4_puente_esp32",
+  "uso": "ESP32 estante, caja y gateway BLE (imprimir 3)",
+  "color": "negro",
+  "perfil": "0,20 Standard · 2 paredes · relleno 10 % · sin soportes",
+  "notas": "medidas del DevKit V1 típico; el CH340C USB-C se ajusta al medir",
+  "mm": [
+   72.0,
+   35.0,
+   21.0
+  ],
+  "vol_cm3": 3.56,
+  "g_macizo": 4.4,
+  "cerrada": true,
+  "una_pieza": true,
+  "cabe": true,
+  "apoyada": true
+ },
+ {
+  "grupo": "funcionales",
+  "pieza": "F5_atril_snzb01p",
+  "uso": "botón de asistencia (almacén)",
+  "color": "negro",
+  "perfil": "0,20 Standard · 2 paredes · relleno 10 % · sin soportes",
+  "notas": "inclinado 15°, muesca para el dedo; se pega con doble faz",
+  "mm": [
+   49.3,
+   49.3,
+   24.5
+  ],
+  "vol_cm3": 27.99,
+  "g_macizo": 34.7,
+  "cerrada": true,
+  "una_pieza": true,
+  "cabe": true,
+  "apoyada": true
+ }
+]

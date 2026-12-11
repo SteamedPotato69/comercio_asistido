@@ -1,0 +1,9 @@
+# Dependencias
+borde-zigbee/node_modules/
+# Secretos: nunca aquí (viven en C:\dev\secretos)
+.env
+*.env
+secret.yaml
+# Salidas de los scripts y del monitor
+logs/*
+!logs/.gitkeep

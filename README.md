@@ -1,2 +1,18 @@
 # comercio_asistido
-Proyecto final énfasis IV: Análisis de tecnologías emergentes en el diseño de redes inalámbricas
+
+Proyecto final del énfasis IV: *Análisis de tecnologías emergentes en el diseño de redes inalámbricas*.
+
+Maqueta de comercio asistido por tecnología: tres escenarios (tienda de barrio, almacén pequeño y plaza de mercado) con nodos Wi-Fi, BLE, Zigbee y LoRaWAN, un **borde** en el PC (Mosquitto, Zigbee2MQTT y servicio de borde) y **Firestore** en la nube, con monitoreo gamificado en una app Expo. Exposición: **2026-12-14**.
+
+## Estructura
+
+| Carpeta | Qué es | Guía |
+|---|---|---|
+| `firebase/` | Reglas e índices de Firestore, cuentas, siembra, escritor del borde con bandeja de salida, prueba en vivo, plantilla para la app | `firebase/LEEME.md` |
+| `zigbee/` | Mosquitto, Zigbee2MQTT, `borde-zigbee` (traductor Zigbee → eventos, monitor, simulador), firmware del router XIAO ESP32-C6 | `zigbee/LEEME.md` |
+| `app/` | App Expo (Android en Expo Go + web). Por ahora es la plantilla de `create-expo-app` | `app/AGENTS.md`; conexión: paso 9 de `firebase/LEEME.md` |
+| `borde/` | Servicio de borde (MQTT → eventos → juego → Firestore) | por crear |
+| `docs/` | Diseño, contexto vivo y documentos por tema (`comercio-NN-*.md`) | empezar por `docs/comercio-00-contexto-vivo.md` |
+| `fabricacion/` | Maqueta: calibración, láminas de corte láser, impresión 3D, generadores en Python y fotos de los equipos | `fabricacion/*/LEEME_*.md` |
+
+**Secretos:** nunca en este repositorio. Viven en `C:\dev\secretos` (MQTT, Firebase, cuentas).

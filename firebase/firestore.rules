@@ -1,0 +1,186 @@
+rules_version = '2';
+
+// Reglas de seguridad de Firestore — comercio asistido (ENFA 4 MIRAMÁ).
+// Diseño: docs\2026-11-24-comercio-asistido-design.md §6.2 y claude/comercio-10-firebase.md.
+//
+// Principio (§5 del diseño): los dispositivos reportan hechos, el BORDE interpreta y escribe la
+// verdad del juego; la app muestra y pide. El borde usa el Admin SDK con la cuenta de servicio,
+// que NO pasa por estas reglas. Por eso aquí ningún cliente puede escribir eventos, stock,
+// puntos ni marcadores (anti-objetivo «puntos autoasignables»).
+//
+// Rol y equipo: vienen de los custom claims del token (los pone `npm run usuarios`), no de un
+// documento. Así las reglas no gastan una lectura por petición (Firestore cobra las lecturas
+// que hacen las reglas) y nadie puede ascenderse editando su documento.
+//   rol      'admin' | 'personal' | 'tablero'
+//   equipoId 'azul' | 'verde' | 'naranja' | … (solo cuentas de equipo)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Quién es ----------
+    function rol() {
+      return request.auth == null ? '' : request.auth.token.get('rol', '');
+    }
+    function esAdmin() { return rol() == 'admin'; }
+    function esPersonal() { return rol() == 'personal' || rol() == 'admin'; }
+    function esLector() { return rol() in ['admin', 'personal', 'tablero']; }
+    function miEquipo() { return request.auth.token.get('equipoId', null); }
+
+    // ---------- Ayudas ----------
+    function nuevo() { return request.resource.data; }
+    function cambiaSolo(campos) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(campos);
+    }
+
+    // =====================================================================
+    // JUEGO (global: los equipos juegan sobre las tres tiendas de la maqueta)
+    // =====================================================================
+
+    // Modo normal / demo y sesión activa.
+    match /config/{doc} {
+      allow read: if esLector();
+      allow write: if esAdmin();
+    }
+
+    match /equipos/{equipoId} {
+      allow read: if esLector();
+      allow write: if esAdmin();
+    }
+
+    // Solo para mostrar nombres. El rol que vale es el del token.
+    match /usuarios/{uid} {
+      allow read: if esLector() || (request.auth != null && request.auth.uid == uid);
+      allow write: if esAdmin();
+    }
+
+    match /reglas/{reglaId} {
+      allow read: if esLector();
+      allow write: if esAdmin();
+    }
+
+    match /sesionesDemo/{sesionId} {
+      allow read: if esLector();
+      allow write: if esAdmin();
+    }
+
+    // El borde crea, cumple, vence y cancela misiones. La app solo puede RECLAMAR una
+    // misión abierta y vigente para su propio equipo: abierta → reclamada.
+    match /misiones/{misionId} {
+      allow read: if esLector();
+      allow update: if esPersonal()
+        && miEquipo() is string
+        && resource.data.estado == 'abierta'
+        && request.time < resource.data.venceEn
+        && cambiaSolo(['estado', 'reclamadaPor', 'reclamadaEn'])
+        && nuevo().estado == 'reclamada'
+        && nuevo().reclamadaPor == {'uid': request.auth.uid, 'equipoId': miEquipo()}
+        && nuevo().reclamadaEn == request.time;
+      // create y delete: solo el borde
+    }
+
+    // Libro inmutable de puntos y marcadores derivados: solo el borde.
+    match /puntos/{puntoId} {
+      allow read: if esLector();
+    }
+    match /marcadores/{equipoId} {
+      allow read: if esLector();
+    }
+
+    // =====================================================================
+    // NEGOCIO (por escenario: tiendas/barrio, tiendas/almacen, tiendas/plaza)
+    // =====================================================================
+    match /tiendas/{tiendaId} {
+      allow read: if esLector();
+      allow write: if esAdmin();
+
+      // Catálogos que administra el tendero. El borde además actualiza el estado de los
+      // dispositivos y las unidades exhibidas de los estantes (Admin SDK).
+      match /productos/{id} {
+        allow read: if esLector();
+        allow write: if esAdmin();
+      }
+      match /estantes/{id} {
+        allow read: if esLector();
+        allow write: if esAdmin();
+      }
+      match /dispositivos/{id} {
+        allow read: if esLector();
+        allow write: if esAdmin();
+      }
+
+      // Derivados y hechos: solo el borde.
+      match /stock/{productoId} {
+        allow read: if esLector();
+      }
+      match /eventos/{eventoId} {
+        allow read: if esLector();
+      }
+
+      // Libro de movimientos: la app solo CREA (nunca edita ni borra).
+      // AJUSTE lo escribe el borde cuando el admin aprueba un ajuste pendiente.
+      match /movimientos/{id} {
+        allow read: if esLector();
+        allow create: if esPersonal()
+          && nuevo().tipo in ['ENTRADA', 'VENTA', 'CONTEO']
+          && nuevo().actorUid == request.auth.uid
+          && nuevo().fuente in ['app', 'qr', 'manual', 'nfc']
+          && nuevo().productoId is string
+          && nuevo().cantidad is int
+          && (nuevo().tipo != 'ENTRADA' || nuevo().cantidad > 0)
+          && (nuevo().tipo != 'VENTA' || nuevo().cantidad < 0)
+          && (nuevo().tipo != 'CONTEO' || (nuevo().cantidad == 0 && nuevo().contado is int && nuevo().contado >= 0))
+          && nuevo().ts == request.time;
+      }
+
+      // Discrepancias de conteo: las crea el borde; el admin las aprueba o rechaza.
+      match /ajustesPendientes/{id} {
+        allow read: if esPersonal();
+        allow update: if esAdmin()
+          && resource.data.estado == 'pendiente'
+          && cambiaSolo(['estado', 'revisadoPor', 'revisadoEn'])
+          && nuevo().estado in ['aprobado', 'rechazado']
+          && nuevo().revisadoPor == request.auth.uid
+          && nuevo().revisadoEn == request.time;
+      }
+
+      // Ventas: la app abre, cierra y anula. El borde agrega las líneas NFC.
+      match /ventas/{ventaId} {
+        allow read: if esLector();
+        allow create: if esPersonal()
+          && nuevo().estado == 'abierta'
+          && nuevo().actorUid == request.auth.uid
+          && nuevo().equipoId == miEquipo()
+          && nuevo().cajaId is string
+          && nuevo().total == 0
+          && nuevo().abiertaEn == request.time;
+        allow update: if esPersonal()
+          && cambiaSolo(['estado', 'total', 'cerradaEn'])
+          && nuevo().total is number && nuevo().total >= 0
+          && (
+            (resource.data.estado == 'abierta' && nuevo().estado == 'cerrada' && nuevo().cerradaEn == request.time)
+            || (resource.data.estado == 'abierta' && nuevo().estado == 'anulada')
+            || (resource.data.estado == 'cerrada' && nuevo().estado == 'anulada' && esAdmin())
+          );
+
+        function ventaAbierta() {
+          return get(/databases/$(database)/documents/tiendas/$(tiendaId)/ventas/$(ventaId)).data.estado == 'abierta';
+        }
+
+        match /lineas/{lineaId} {
+          allow read: if esLector();
+          // Líneas manuales o por QR desde la app; las de NFC solo las escribe el borde.
+          allow create: if esPersonal()
+            && nuevo().fuente in ['manual', 'qr']
+            && nuevo().productoId is string
+            && nuevo().cantidad is int && nuevo().cantidad > 0
+            && nuevo().precioUnit is number && nuevo().precioUnit >= 0
+            && ventaAbierta();
+          allow delete: if esPersonal()
+            && resource.data.fuente in ['manual', 'qr']
+            && ventaAbierta();
+        }
+      }
+    }
+    // Todo lo demás: denegado (por omisión).
+  }
+}

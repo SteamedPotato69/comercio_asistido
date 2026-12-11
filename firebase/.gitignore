@@ -1,0 +1,18 @@
+# Dependencias
+node_modules/
+# Proyecto de Firebase elegido (lo escribe «npm run configurar»; no es secreto, pero es de esta máquina)
+.firebaserc
+# Secretos: nunca aquí (viven en C:\dev\secretos)
+.env
+*.env
+*-firebase-adminsdk-*.json
+# Salidas de los scripts (sin claves): Claude las lee desde aquí
+logs/*
+!logs/.gitkeep
+# Caché del CLI y de los emuladores
+.firebase/
+firebase-debug.log
+firestore-debug.log
+# Bandeja de salida de pruebas
+*.sqlite
+*.sqlite-*

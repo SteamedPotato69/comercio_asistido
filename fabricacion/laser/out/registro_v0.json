@@ -1,0 +1,1283 @@
+{
+ "version": "v0",
+ "mdf": 3.06,
+ "lamina": [
+  490.0,
+  310.0
+ ],
+ "corte": {
+  "power": 100,
+  "speed": 9,
+  "repeat": 1
+ },
+ "uniones": {
+  "mortaja": 3.1,
+  "agujero_cuna": 3.1,
+  "cruce": 2.9,
+  "metida": 0.5
+ },
+ "piezas_catalogo": 83,
+ "piezas_colocadas": 83,
+ "laminas": [
+  {
+   "lamina": "LAM-T1_tienda_estructura_v0",
+   "piezas": [
+    "T-L07",
+    "T-L05",
+    "T-L06",
+    "T-L01",
+    "T-L02",
+    "T-L03",
+    "T-L04",
+    "G-L07-01",
+    "G-L07-02",
+    "G-L07-03",
+    "G-L07-04",
+    "G-L07-05",
+    "G-L07-06",
+    "G-L07-07",
+    "G-L07-08",
+    "G-L07-09",
+    "G-L07-10",
+    "G-L07-11",
+    "G-L07-12",
+    "G-L07-13",
+    "G-L07-14"
+   ],
+   "n": 21,
+   "contornos": 45,
+   "corte_m": 8.44,
+   "min_corte": 16.1,
+   "min_grabado": 1.0,
+   "min_total": 17.1,
+   "objetos_xcs": 71,
+   "fuera_de_margen": [],
+   "separacion_min": 2.5,
+   "cabe_en_s1": true,
+   "ok": true
+  },
+  {
+   "lamina": "LAM-A1_almacen_estructura_v0",
+   "piezas": [
+    "A-L07",
+    "A-L05",
+    "A-L06",
+    "A-L01",
+    "A-L02",
+    "A-L03",
+    "A-L04",
+    "G-L07-15",
+    "G-L07-16",
+    "G-L07-17",
+    "G-L07-18",
+    "G-L07-19",
+    "G-L07-20",
+    "G-L07-21",
+    "G-L07-22",
+    "G-L07-23",
+    "G-L07-24",
+    "G-L07-25",
+    "G-L07-26",
+    "G-L07-27"
+   ],
+   "n": 20,
+   "contornos": 43,
+   "corte_m": 8.39,
+   "min_corte": 16.0,
+   "min_grabado": 1.1,
+   "min_total": 17.0,
+   "objetos_xcs": 69,
+   "fuera_de_margen": [],
+   "separacion_min": 2.5,
+   "cabe_en_s1": true,
+   "ok": true
+  },
+  {
+   "lamina": "LAM-M1_plaza_estructura_v0",
+   "piezas": [
+    "M-L07",
+    "M-L05",
+    "M-L06",
+    "M-L01",
+    "M-L02",
+    "M-L03",
+    "M-L04",
+    "G-L07-28",
+    "G-L07-29",
+    "G-L07-30",
+    "G-L07-31",
+    "G-L07-32",
+    "G-L07-33",
+    "G-L07-34",
+    "G-L07-35",
+    "G-L07-36",
+    "G-L07-37",
+    "G-L07-38",
+    "G-L07-39",
+    "G-L07-40"
+   ],
+   "n": 20,
+   "contornos": 43,
+   "corte_m": 8.39,
+   "min_corte": 16.0,
+   "min_grabado": 1.1,
+   "min_total": 17.0,
+   "objetos_xcs": 69,
+   "fuera_de_margen": [],
+   "separacion_min": 2.5,
+   "cabe_en_s1": true,
+   "ok": true
+  },
+  {
+   "lamina": "LAM-G1_tarima_v0",
+   "piezas": [
+    "G-L01",
+    "G-L02"
+   ],
+   "n": 2,
+   "contornos": 14,
+   "corte_m": 2.91,
+   "min_corte": 5.5,
+   "min_grabado": 0.9,
+   "min_total": 6.5,
+   "objetos_xcs": 24,
+   "fuera_de_margen": [],
+   "separacion_min": 2.5,
+   "cabe_en_s1": true,
+   "ok": true
+  },
+  {
+   "lamina": "LAM-G2_tarima_v0",
+   "piezas": [
+    "G-L03",
+    "G-L04"
+   ],
+   "n": 2,
+   "contornos": 10,
+   "corte_m": 2.49,
+   "min_corte": 4.7,
+   "min_grabado": 0.3,
+   "min_total": 5.0,
+   "objetos_xcs": 14,
+   "fuera_de_margen": [],
+   "separacion_min": 2.5,
+   "cabe_en_s1": true,
+   "ok": true
+  },
+  {
+   "lamina": "LAM-G3_tarima_v0",
+   "piezas": [
+    "G-L05",
+    "G-L06",
+    "G-CU01",
+    "G-CU02",
+    "G-CU03",
+    "G-CU04",
+    "G-CU05",
+    "G-CU06",
+    "G-CU07",
+    "G-CU08",
+    "G-CU09",
+    "G-CU10",
+    "G-CU11",
+    "G-CU12",
+    "G-CU13",
+    "G-CU14",
+    "G-CU15",
+    "G-CU16"
+   ],
+   "n": 18,
+   "contornos": 22,
+   "corte_m": 3.72,
+   "min_corte": 7.1,
+   "min_grabado": 0.4,
+   "min_total": 7.5,
+   "objetos_xcs": 28,
+   "fuera_de_margen": [],
+   "separacion_min": 2.5,
+   "cabe_en_s1": true,
+   "ok": true
+  }
+ ],
+ "piezas": [
+  {
+   "codigo": "T-L01",
+   "medida": [
+    394.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "T-L02",
+   "medida": [
+    394.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "T-L03",
+   "medida": [
+    394.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "T-L04",
+   "medida": [
+    394.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "T-L05",
+   "medida": [
+    474.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "T-L06",
+   "medida": [
+    474.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "T-L07",
+   "medida": [
+    480.0,
+    60.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 10.45,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "A-L01",
+   "medida": [
+    394.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "A-L02",
+   "medida": [
+    394.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "A-L03",
+   "medida": [
+    394.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "A-L04",
+   "medida": [
+    394.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "A-L05",
+   "medida": [
+    474.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "A-L06",
+   "medida": [
+    474.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "A-L07",
+   "medida": [
+    480.0,
+    60.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 10.45,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "M-L01",
+   "medida": [
+    394.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "M-L02",
+   "medida": [
+    394.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "M-L03",
+   "medida": [
+    394.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "M-L04",
+   "medida": [
+    394.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "M-L05",
+   "medida": [
+    474.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "M-L06",
+   "medida": [
+    474.0,
+    33.06
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "M-L07",
+   "medida": [
+    480.0,
+    60.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 10.45,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L01",
+   "medida": [
+    480.0,
+    150.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 8.45,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L02",
+   "medida": [
+    480.0,
+    150.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 8.45,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L03",
+   "medida": [
+    417.08,
+    150.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.04,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L04",
+   "medida": [
+    417.08,
+    150.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.04,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L05",
+   "medida": [
+    417.08,
+    144.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.04,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L06",
+   "medida": [
+    394.0,
+    144.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU01",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU02",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU03",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU04",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU05",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU06",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU07",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU08",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU09",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU10",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU11",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU12",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU13",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU14",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU15",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-CU16",
+   "medida": [
+    30.0,
+    7.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": null,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-01",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-02",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-03",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-04",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-05",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-06",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-07",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-08",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-09",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-10",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-11",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-12",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-13",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-14",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-15",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-16",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-17",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-18",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-19",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-20",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-21",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-22",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-23",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-24",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-25",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-26",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-27",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-28",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-29",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-30",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-31",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-32",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-33",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-34",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-35",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-36",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-37",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-38",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-39",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  },
+  {
+   "codigo": "G-L07-40",
+   "medida": [
+    11.0,
+    11.0
+   ],
+   "valida": true,
+   "una_pieza": true,
+   "respaldo_min": 4.0,
+   "zonas_delgadas_mm2": [],
+   "textos_fuera": [],
+   "ok": true
+  }
+ ]
+}

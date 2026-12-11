@@ -1,0 +1,28 @@
+{
+  "name": "borde-zigbee",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Módulo Zigbee del borde (comercio asistido): traductor Zigbee2MQTT → eventos, monitor, simulador y herramientas de emparejamiento.",
+  "type": "module",
+  "engines": { "node": ">=22.2" },
+  "scripts": {
+    "monitor": "tsx src/monitor.ts",
+    "simulador": "tsx src/simulador.ts",
+    "emparejar": "tsx src/herramientas.ts emparejar",
+    "renombrar": "tsx src/herramientas.ts renombrar",
+    "opcion": "tsx src/herramientas.ts opcion",
+    "set": "tsx src/herramientas.ts set",
+    "dispositivos": "tsx src/herramientas.ts dispositivos",
+    "test": "node --import tsx --test test/*.test.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "mqtt": "^5.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "aedes": "^2.1.0",
+    "tsx": "^4.23.0",
+    "typescript": "^7.0.0"
+  }
+}
