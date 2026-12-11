@@ -25,29 +25,10 @@ firebase\
 
 ## Orden de trabajo
 
-### 0. Repositorio en `C:\dev` (10 min) — una sola vez
-El código sale de OneDrive: `npm install` crea miles de archivos en `node_modules` y OneDrive se atasca sincronizándolos. Además, era el paso 2 pendiente del plan.
+### 0. Repositorio — ya hecho (2026-12-10)
+El repositorio existe: `C:\enfa_4_dev\comercio_asistido` (fuera de OneDrive), remoto `github.com/SteamedPotato69/comercio_asistido`. Este paquete vive en su carpeta `firebase\`; la app Expo, en `app\`. Ya no hace falta el `robocopy` desde OneDrive.
 
-En PowerShell (no hace falta administrador):
-```powershell
-New-Item -ItemType Directory -Force C:\dev\comercio-asistido | Out-Null
-robocopy "C:\Users\Johan Triana\OneDrive\Documentos\ENFA_4_MIRAMA\07_Comercio_Asistido\codigo" "C:\dev\comercio-asistido" /E /XD node_modules
-cd C:\dev\comercio-asistido
-git init -b main
-git add .
-git commit -m "Paquetes iniciales: zigbee y firebase"
-```
-- `robocopy` termina con código 1 cuando copió archivos: es normal.
-- Si `git commit` pide tu nombre: `git config --global user.name "Johan Triana"` y `git config --global user.email "<tu correo de GitHub>"`, y repite el commit.
-- En github.com → **New repository** → nombre `comercio-asistido`, **Private**, sin README. Luego:
-  ```powershell
-  git remote add origin https://github.com/<tu-usuario>/comercio-asistido.git
-  git push -u origin main
-  ```
-- **Bien si:** `git status` dice «nothing to commit» y el repositorio aparece en GitHub sin carpetas `node_modules`.
-- **Después dile a Claude «conecta el repositorio»**: así Claude escribe directo en `C:\dev\comercio-asistido` y lee los `logs\`.
-
-Desde aquí, todo se corre en `C:\dev\comercio-asistido\firebase`.
+Desde aquí, todo se corre en `C:\enfa_4_dev\comercio_asistido\firebase`.
 
 ### 1. Crear el proyecto de Firebase (5 min)
 1. Entra a https://console.firebase.google.com con tu **cuenta personal de Gmail**. Con la cuenta de Unicauca, las políticas de la organización pueden prohibir crear proyectos o descargar la clave del paso 4.
@@ -79,7 +60,7 @@ Menú izquierdo → **Firestore Database** (en «Compilación» o en «Bases de 
 - Esta clave salta todas las reglas: con ella el borde es la «autoridad de confianza» del juego. Si se filtra, se borra en esa misma pestaña (Google Cloud → Cuentas de servicio → Claves) y se genera otra.
 
 ### 5. Instalar y guardar los secretos (10 min)
-En `C:\dev\comercio-asistido\firebase`:
+En `C:\enfa_4_dev\comercio_asistido\firebase`:
 ```powershell
 npm install
 npm test
@@ -142,7 +123,7 @@ Crea una cuenta de equipo temporal y prueba contra tu proyecto real. Al final bo
 > Con el paso 8 en verde, Firebase queda listo. Lo que sigue conecta las otras piezas a medida que existan.
 
 ### 9. Conectar la app Expo (cuando exista la app, 10 min)
-En la carpeta de la app (`C:\dev\comercio-asistido\app`):
+En la carpeta de la app (`C:\enfa_4_dev\comercio_asistido\app`):
 ```powershell
 npx expo install firebase @react-native-async-storage/async-storage
 ```
@@ -162,7 +143,7 @@ import { EscritorFirestore, esTransitorio } from "../firebase/borde/escritor.js"
 import { Bandeja, despachadorDe } from "../firebase/borde/bandeja.js";
 
 const escritor = new EscritorFirestore(getFirestore(appAdmin()));
-const bandeja = new Bandeja("C:\\dev\\comercio-asistido\\borde\\datos\\borde.sqlite");
+const bandeja = new Bandeja("C:\\enfa_4_dev\\comercio_asistido\\borde\\datos\\borde.sqlite");
 bandeja.iniciar(despachadorDe(escritor), { esTransitorio, alInformar: (i) => console.log("bandeja", i) });
 
 // Ejemplo con el traductor Zigbee:

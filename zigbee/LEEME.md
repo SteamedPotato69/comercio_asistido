@@ -17,7 +17,7 @@ zigbee\
 ## Dónde vive cada cosa
 | Qué | Dónde | Por qué |
 |---|---|---|
-| Este paquete (código y plantillas) | `07_Comercio_Asistido\codigo\zigbee\`, luego al repositorio `C:\dev\comercio-asistido` | Es código: va versionado |
+| Este paquete (código y plantillas) | `zigbee\` del repositorio `C:\enfa_4_dev\comercio_asistido` | Es código: va versionado |
 | Zigbee2MQTT instalado y su `data\` | `C:\dev\zigbee2mqtt` | `data\` guarda la clave de red y la base de equipos: ni a OneDrive ni al repositorio |
 | Mosquitto: claves y datos | `C:\dev\mosquitto` | El servicio de Windows los lee de ahí |
 | Secretos (usuarios MQTT) | `C:\dev\secretos` (solo tu usuario, SYSTEM y Administradores) | Regla del proyecto: las credenciales nunca van al chat ni al repositorio |

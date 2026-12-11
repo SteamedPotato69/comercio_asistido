@@ -284,6 +284,7 @@ Ejemplo: la base de la tienda es `T-B01`; la del almacén, `A-B01`.
 | Firebase: reglas, índices, cuentas, siembra, escritor del borde con bandeja, prueba en vivo, plantilla de la app | `07_Comercio_Asistido\codigo\firebase\` (leer `LEEME.md`), luego `C:\dev\comercio-asistido\firebase`; doc `claude/comercio-10-firebase.md` (copia en `docs\`). Secretos en `C:\dev\secretos` |
 | Código Zigbee: Mosquitto, Zigbee2MQTT, `borde-zigbee` (traductor, monitor, simulador, herramientas), firmware de la XIAO | `07_Comercio_Asistido\codigo\zigbee\` (leer `LEEME.md`; salidas en `logs\`); doc `claude/comercio-09-zigbee-codigo.md` (copia en `docs\`). Runtime en `C:\dev\zigbee2mqtt` y `C:\dev\mosquitto`; secretos en `C:\dev\secretos` |
 | Impresión 3D v0 (generadores, STEP/STL/3MF, plates, revisión, bitácora) | `fabricacion\3d\` (leer `LEEME_3d.md`); fotos de impresión en `fabricacion\fotos\impresion\` |
+| Plan de la app: épicas APP-0 a APP-6 e historias de usuario, bloqueantes y hallazgos (2026-12-10, por aprobar) | `docs\comercio-11-app-plan.md` |
 | Plantilla `.xcs` y tutoriales de xTool | `fabricacion\_referencia\` |
 | Fotos de equipos (9 dic) | `fabricacion\fotos\2026-12-09\` (01–12 + `LEEME_fotos.md`); resumen en `claude/comercio-03-inventario-fotos.md` |
 | Fotos de la calibración | `fabricacion\fotos\calibracion\` |
