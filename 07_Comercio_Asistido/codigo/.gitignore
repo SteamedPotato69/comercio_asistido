@@ -1,0 +1,21 @@
+# Repositorio comercio-asistido (C:\dev\comercio-asistido). Cada paquete trae además su propio .gitignore.
+node_modules/
+# Secretos: nunca aquí (viven en C:\dev\secretos)
+.env
+.env.local
+*.env
+*-firebase-adminsdk-*.json
+secret.yaml
+# Salidas y bases locales
+logs/*
+!logs/.gitkeep
+*/logs/*
+!*/logs/.gitkeep
+*.sqlite
+*.sqlite-*
+.firebase/
+firebase-debug.log
+firestore-debug.log
+# Expo
+.expo/
+dist/

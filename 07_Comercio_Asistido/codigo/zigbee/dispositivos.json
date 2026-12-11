@@ -1,0 +1,60 @@
+{
+  "$descripcion": "Catálogo único de la red Zigbee de la maqueta. El friendly_name de cada equipo en Zigbee2MQTT es su código del catálogo de piezas (comercio-00, §4d). Lo usan el traductor, el monitor, el simulador y la guía de emparejamiento. Origen de los modelos: fotos y bitácoras del usuario (comercio-03, zigbee-00).",
+  "baseTopic": "zigbee2mqtt",
+  "dispositivos": [
+    {
+      "codigo": "A-E04",
+      "nombre": "Coordinador Zigbee (dongle Sonoff ZBDongle-E)",
+      "rol": "coordinador",
+      "modelo": "ZBDongle-E (EFR32MG21, EmberZNet)",
+      "tiendaId": "almacen",
+      "alimentacion": "USB del PC",
+      "tipoZigbee": "Coordinator"
+    },
+    {
+      "codigo": "A-E01",
+      "nombre": "Botón de asistencia",
+      "rol": "boton",
+      "modelo": "Sonoff SNZB-01P",
+      "tiendaId": "almacen",
+      "alimentacion": "pila CR2477",
+      "tipoZigbee": "EndDevice"
+    },
+    {
+      "codigo": "T-E06",
+      "nombre": "Sensor de vibración de la vitrina",
+      "rol": "vibracion",
+      "modelo": "Tuya TS0210 (por confirmar al emparejar)",
+      "tiendaId": "barrio",
+      "alimentacion": "2 × AAA",
+      "tipoZigbee": "EndDevice"
+    },
+    {
+      "codigo": "A-E05",
+      "nombre": "Sensor de movimiento de la zona de góndolas",
+      "rol": "movimiento",
+      "modelo": "Sonoff SNZB-03",
+      "tiendaId": "almacen",
+      "alimentacion": "pila CR2450",
+      "tipoZigbee": "EndDevice"
+    },
+    {
+      "codigo": "A-E06",
+      "nombre": "Sensor de la puerta de entrada",
+      "rol": "puerta",
+      "modelo": "ZigBee door/window sensor genérico (probable Tuya TS0203, por confirmar al emparejar)",
+      "tiendaId": "almacen",
+      "alimentacion": "pila de botón",
+      "tipoZigbee": "EndDevice"
+    },
+    {
+      "codigo": "A-E07",
+      "nombre": "Router Zigbee (XIAO ESP32-C6)",
+      "rol": "router",
+      "modelo": "Espressif ZigbeeRangeExtender (firmware propio)",
+      "tiendaId": "almacen",
+      "alimentacion": "USB-C",
+      "tipoZigbee": "Router"
+    }
+  ]
+}
