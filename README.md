@@ -10,8 +10,8 @@ Maqueta de comercio asistido por tecnología: tres escenarios (tienda de barrio,
 |---|---|---|
 | `firebase/` | Reglas e índices de Firestore, cuentas, siembra, escritor del borde con bandeja de salida, prueba en vivo, plantilla para la app | `firebase/LEEME.md` |
 | `zigbee/` | Mosquitto, Zigbee2MQTT, `borde-zigbee` (traductor Zigbee → eventos, monitor, simulador), firmware del router XIAO ESP32-C6 | `zigbee/LEEME.md` |
-| `app/` | App Expo (Android en Expo Go + web). Por ahora es la plantilla de `create-expo-app` | `app/AGENTS.md`; conexión: paso 9 de `firebase/LEEME.md` |
-| `borde/` | Servicio de borde (MQTT → eventos → juego → Firestore) | por crear |
+| `app/` | App Expo (Android en Expo Go + web): misiones y marcador, caja NFC, movilidad, tablero y control. Tiene modo demostración sin Firebase | `app/LEEME.md`; conexión: paso 9 de `firebase/LEEME.md` |
+| `borde/` | Servicio de borde (MQTT → eventos → juego → Firestore) y simulador de estante, caja NFC, baliza y LoRa | `borde/LEEME.md` |
 | `docs/` | Diseño, contexto vivo y documentos por tema (`comercio-NN-*.md`) | empezar por `docs/comercio-00-contexto-vivo.md` |
 | `fabricacion/` | Maqueta: calibración, láminas de corte láser, impresión 3D, generadores en Python y fotos de los equipos | `fabricacion/*/LEEME_*.md` |
 
