@@ -1,0 +1,25 @@
+{
+  "name": "borde",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Servicio de borde del comercio asistido: MQTT (Wi-Fi, NFC, BLE, LoRa y Zigbee) → eventos → motor del juego → Firestore con bandeja de salida. Incluye el simulador de estante, caja NFC, baliza y LoRa.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "iniciar": "tsx src/servicio.ts",
+    "simulador": "tsx src/simulador.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "mqtt": "^5.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "aedes": "^2.1.0",
+    "tsx": "^4.23.0",
+    "typescript": "^7.0.0"
+  }
+}

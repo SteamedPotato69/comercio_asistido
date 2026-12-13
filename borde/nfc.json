@@ -1,0 +1,9 @@
+{
+  "$descripcion": "UID de las etiquetas NFC (NTAG215) → producto, y tarjetas de personal. Los UID no son secretos. Cómo llenarlo: pasa cada etiqueta por la caja con el borde corriendo; el registro muestra «nfc.desconocida <UID>»; copia el UID aquí y reinicia el borde. Si el producto en Firestore tiene nfcUid, también vale. Los SIM-… son los del simulador.",
+  "productos": {
+    "SIM-P1": { "tiendaId": "barrio", "productoId": "P1" },
+    "SIM-P2": { "tiendaId": "barrio", "productoId": "P2" },
+    "SIM-P3": { "tiendaId": "barrio", "productoId": "P3" }
+  },
+  "personal": ["SIM-PERSONAL"]
+}

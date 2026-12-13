@@ -43,6 +43,10 @@ export const TIPOS_EVENTO = [
   "zona.libre",
   "puerta.abierta",
   "puerta.cerrada",
+  // Movilidad (BLE: baliza del empleado; LoRa: entradas a la plaza)
+  "baliza.cerca",
+  "baliza.lejos",
+  "plaza.entrada",
   // Plataforma
   "dispositivo.en_linea",
   "dispositivo.caido",
