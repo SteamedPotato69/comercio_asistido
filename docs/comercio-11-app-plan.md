@@ -113,32 +113,47 @@ Formato: *Como <rol>, quiero <acción>, para <beneficio>*. Cada historia trae cr
   - CA: el tablero muestra `ahora − ts del evento` del último evento; 30 pruebas anotadas en el informe. · 0,5 h + 0,5 h
 
 ## 4. Lo que la app necesita fuera de ella (bloqueantes)
-| Pieza | Para qué la necesita la app | Estado |
+| Pieza | Para qué la necesita la app | Estado (2026-12-13) |
 |---|---|---|
-| **Servicio de borde** (`borde/`): MQTT → traductores (Zigbee ya existe; estante y NFC por hacer) → motor de reglas E7 → `EscritorFirestore` + `Bandeja` | Crear y cumplir misiones, puntos, marcadores, líneas NFC, stock y estado de los equipos | Por crear: **es el camino crítico** |
-| El borde **escucha Firestore** (ventas abiertas por caja, movimientos `CONTEO`, cierres de venta) | Saber a qué venta agregar la línea NFC, generar `conteo.registrado` y recalcular el stock | Por crear, dentro del borde |
-| **Simulador** de estante y NFC (el de Zigbee ya existe) | Demo sin hardware y pruebas de la app desde el viernes | Por crear |
-| `firebase/` desplegado (pasos 0–8 de la guía) | Que exista la base, las cuentas y la semilla | Pendiente del usuario |
+| **Servicio de borde** (`borde/`): MQTT → traductores (Zigbee, estante, caja NFC, baliza BLE, LoRa) → motor del juego E7 → `EscritorFirestore` + `Bandeja` | Crear y cumplir misiones, puntos, marcadores, líneas NFC, stock y estado de los equipos | **Hecho** `[Claude]`: 19 pruebas, incluida una de punta a punta con los dos simuladores. En vivo con Firebase desde el 14 dic |
+| El borde **escucha Firestore** (reglas, modo, productos, estantes, ventas abiertas por caja, movimientos) | Saber a qué venta agregar la línea NFC y recalcular el stock | **Hecho**, sin `conteo.registrado` (APP-4 quedó fuera) |
+| **Simulador** de estante, caja NFC, baliza y LoRa (el de Zigbee ya existía) | Demo sin hardware y pruebas de la app | **Hecho**: `npm run simulador` en `borde/` |
+| `firebase/` desplegado (pasos 0–8 de la guía) | Que exista la base, las cuentas y la semilla | **Hecho** el 14 dic: 5 cuentas, semilla y 26/26 pruebas en vivo |
 
 ## 5. Hallazgos y decisiones pendientes
 1. **Reglas de `ventas` sin filtro de equipo** (`firestore.rules`): cualquier cuenta `personal` puede cerrar o anular la venta abierta de otro equipo, poner cualquier `total` y agregar o quitar líneas en ella. Propuesta `[Claude]`: exigir `resource.data.equipoId == miEquipo()` en `update` y en las líneas, y que el borde recalcule el total al cerrar (el «venta registrada» ya lo paga el borde).
-2. **Confirmar una alerta no tiene camino de escritura.** El diseño pide que `alerta.atendida` sea «confirmación en la app **y** doble pulsación ≤ 60 s», pero las reglas no dejan a la app escribir eventos. Propuesta `[Claude]`: la confirmación en la app **es** reclamar la misión de alerta; el borde emite `alerta.atendida` cuando llega la doble pulsación del botón ≤ 60 s después del reclamo. No cambia las reglas.
+2. **Confirmar una alerta no tiene camino de escritura.** El diseño pide que `alerta.atendida` sea «confirmación en la app **y** doble pulsación ≤ 60 s», pero las reglas no dejan a la app escribir eventos. Implementado `[Claude]`: la confirmación en la app **es** reclamar la misión de alerta, y la prueba física es pasar una **tarjeta de personal** por la caja NFC de la misma tienda (`borde/nfc.json`, lista `personal`). La doble pulsación ya cumple la asistencia del almacén y está en otra tienda. No cambia las reglas.
 3. **Movimientos `VENTA` con `fuente: nfc` desde la app**: las reglas lo permiten, aunque las líneas NFC son del borde. Bajo riesgo; se puede dejar.
 4. **Ids de evento con la hora de proceso** (`traductor.ts`): al reiniciar el borde, los estados retenidos de Zigbee (ocupación, disponibilidad) se vuelven a emitir con otro `ts` y otro id. Son eventos informativos, no pagan puntos; aceptable para la demo.
 5. **Para decidir con el usuario:** ¿el público juega desde la app web (Hosting) o solo con los 3 teléfonos de equipo? ¿Tres equipos con qué colores? ¿Precios y masas de P1–P3? (`comercio-10` §8).
 
-## 6. Orden de trabajo propuesto (calendario vigente, `comercio-00` §4c)
+## 6. Orden de trabajo (actualizado 2026-12-13)
 | Cuándo | Claude | Usuario |
 |---|---|---|
-| Jue 10 (noche) | Aprobación de este plan | Pasos 0–8 de Firebase si alcanza (o el viernes desde el PC) |
-| Vie 11 (viaje) | Borde: motor de reglas + simulador de estante y NFC · APP-0 · APP-1 · APP-2.1–2.3 | Revisar desde el teléfono |
-| Sáb 12 (laboratorio) | APP-3.1–3.3 · APP-2.4–2.5 · APP-6.1 · arreglos de lo que falle en vivo | Hardware conectado al borde; probar APP-1, APP-2 y APP-3 en Expo Go y en web |
-| Dom 13 (laboratorio) | Lo **Debería** que quepa (APP-4, APP-5, APP-3.4) · APP-6.2–6.3 | Dos ensayos con cronómetro, uno solo con el simulador |
+| Dom 13 | Hecho: borde, simuladores y app mínima (APP-0, APP-1, APP-2.1–2.5 y 2.8, APP-3.1–3.3, movilidad) con modo demostración | Pasos 0–8 de Firebase; `app/.env.local`; probar el borde en seco con el simulador y luego en vivo; ensayo con cronómetro |
+| Dom 13 (noche) | Arreglos de lo que falle en vivo (leer `borde/logs` y `firebase/logs`) | Segundo ensayo, uno solo con el simulador |
 | Lun 14 | — | Exposición |
 
-**Si no alcanza, se recorta en este orden:** APP-5 → APP-4 → APP-3.4/3.5 → APP-1.5 → APP-2.6/2.7 → APP-2.8.
+**Fuera de la exposición:** APP-4 (inventario y conteo por QR), APP-5 (aprobación de ajustes), APP-3.4/3.5 y LoRa real si no llega el hardware (el simulador cubre la plaza).
 
-## 7. Estado verificado (2026-12-10, en el repositorio)
+## 7. Estado verificado (2026-12-13, en el repositorio)
 - `firebase/`: `tsc` sin errores; 19/19 pruebas.
 - `zigbee/borde-zigbee/`: `tsc` sin errores; 18/18 pruebas.
-- `app/`: la plantilla da 2 errores de `tsc` por los `.css` (`animated-icon.module.css`, `@/global.css`). Se debe a que falta `expo-env.d.ts`, que crea `npx expo start` y está en `.gitignore`; APP-0.1 los resuelve al limpiar la plantilla. Lo mínimo para la exposición es APP-0, APP-1, APP-2.1–2.5, APP-3.1–3.3 y APP-6.1, con el borde y el simulador.
+- `borde/`: `tsc` sin errores; 19/19 pruebas (traductores, motor y de punta a punta con broker en memoria y los dos simuladores).
+- `app/`: `tsc` y `expo lint` sin errores. Probada en web en modo demostración: entrar, misiones (reclamar), caja (venta con líneas NFC y cobro), movilidad, tablero a 1366×768 y control. **Sin probar todavía:** contra Firebase real y en Android con Expo Go.
+
+### En vivo, 2026-12-14 (día de la exposición)
+Según `firebase/logs`, `borde/logs` y lo que reportó el usuario:
+- **Firebase:** 26/26 pruebas en vivo; latencia borde → cliente p95 de 157 ms (10 muestras). No se midió sensor → pantalla (NFR1, APP-6.3).
+- **Estante real (T-E01):** de peso a unidades y misiones; dos misiones de reposición cumplidas.
+- **Zigbee real:** movimiento (A-E05, SNZB-03) y puerta (A-E06) generan eventos. Zigbee2MQTT corrió desde la carpeta del curso, sin usuario en Mosquitto.
+- **Caja NFC real (T-E04):** el borde recibió las lecturas, pero como `nfc.desconocida`, porque no se reinició después de agregar los UID a `nfc.json`. Además se desconectó varias veces entre las 16:15 y las 16:20.
+- **App:** en web con cuentas reales y en Android con Expo Go.
+
+**Pendiente si se retoma la maqueta:**
+1. Probar una venta con las etiquetas reales y revisar por qué se desconectaba la caja.
+2. Cerrar Mosquitto con usuarios (`configurar_mosquitto.ps1`). El script busca `C:\Program Files\mosquitto` y ese día no lo encontró ahí.
+3. El simulador de Zigbee no marca sus eventos como simulados.
+4. El borde descarta batería, voltaje y LQI; deberían ir a SQLite (NFR3).
+5. Reglas de `ventas` por equipo (§5, punto 1).
+6. Nombre de P1: en Firestore es «Té en caja»; la etiqueta real quedó en otro producto.

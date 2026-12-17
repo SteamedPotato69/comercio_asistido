@@ -1,5 +1,5 @@
 # Comercio asistido por tecnología — contexto vivo (LEER PRIMERO)
-Creado: 2026-11-24 ~13:10 Bogotá. Última actualización: 2026-12-10 ~21:45. **Documento vivo: se actualiza con cada decisión o hallazgo del usuario.**
+Creado: 2026-11-24 ~13:10 Bogotá. Última actualización: 2026-12-17. **Documento vivo: se actualiza con cada decisión o hallazgo del usuario.**
 
 ## 0. Cómo retomar (para cada chat nuevo)
 - **Primer mensaje sugerido:** «Lee `claude/comercio-00-contexto-vivo.md` y el pizarrón; seguimos con <parte>».
@@ -96,6 +96,8 @@ Creado: 2026-11-24 ~13:10 Bogotá. Última actualización: 2026-12-10 ~21:45. **
 | 2026-12-10 | **Arranca el chat del láser (1b):** se queda con el láser después de CAL-2. **Láminas de MDF de 490 × 310 mm**; el S1 del laboratorio **tiene asistencia de aire**; calibra esta noche desde las 6 pm. Láminas v0 (doble fondo de las 3 bases + tarima) listas en `fabricacion\laser\`; detalle en `comercio-08` |
 | 2026-12-10 | **Zigbee (chat 3):** fotos del dongle y del RC522 para medir (`comercio-04`). El dongle es **ZBDongle-E** (etiqueta; ≈ 76 mm medido) → Zigbee2MQTT con `adapter: ember`. Entran **los cinco equipos Zigbee**: SNZB-01P, vibración Tuya, SNZB-03, sensor de puerta y XIAO ESP32-C6 como router. Mosquitto va dentro del paquete Zigbee. **Autoriza actualizar el firmware del dongle** si Zigbee2MQTT lo pide. Paquete en `codigo\zigbee\` (leer `LEEME.md`); detalle en `comercio-09` |
 | 2026-12-10 | **Chat de Software: arranca Firebase, «de principio a fin»** `[usuario]`. Paquete en `codigo\firebase\` (leer `LEEME.md`, pasos 0–12; ≈ 55 min hasta la prueba en vivo). Decisiones `[Claude]` en `comercio-10`: Gmail personal; Firestore Standard `(default)` en us-east1, plan Spark; **juego global en la raíz y negocio por tienda** (cambia el §6.2 del diseño); roles por custom claims; 5 cuentas `.test` (admin, azul, verde, naranja, tablero); borde con escritor idempotente y bandeja SQLite |
+| 2026-12-14 | **Exposición hecha** `[usuario]`: «lo poquito que implementamos funcionó de maravilla». Con hardware real: estante, caja NFC (lectura), movimiento y puerta Zigbee. Estado y pendientes en `comercio-11` §7; firmware en `borde/firmware/` |
+| 2026-12-16 | **El repositorio es público** `[usuario]`: se revisaron archivos, historial y fotos; nada de claves, series ni datos personales |
 
 ## 4. Plan (propuesta de Claude, **confirmado por el usuario el 2026-11-30 13:22**, recortado el 2026-12-09; trabaja solo)
 - **Borde** `[usuario aprobó, 2026-11-30]`: un computador, no un ESP32. Arranca en el PC; Raspberry Pi opcional (mismo software). Los ESP32 son nodos Wi-Fi o gateways de radio; el gateway ESP32 existente queda para BLE y como AP de respaldo. Razones:

@@ -122,19 +122,15 @@ Crea una cuenta de equipo temporal y prueba contra tu proyecto real. Al final bo
 
 > Con el paso 8 en verde, Firebase queda listo. Lo que sigue conecta las otras piezas a medida que existan.
 
-### 9. Conectar la app Expo (cuando exista la app, 10 min)
-En la carpeta de la app (`C:\enfa_4_dev\comercio_asistido\app`):
-```powershell
-npx expo install firebase @react-native-async-storage/async-storage
-```
-1. Copia `firebase\app-plantilla\src\servicios\` a `app\src\servicios\` y `firebase\modelo\` a `app\src\modelo\`.
-2. Crea `app\.env.local` con las 6 líneas `EXPO_PUBLIC_FIREBASE_…` de `C:\dev\secretos\firebase.env`. Ya está en el `.gitignore` de una app nueva de Expo; compruébalo.
-3. `npx expo start -c` (la `-c` limpia la caché para que lea las variables nuevas).
-- `firebase.ts` es para web y `firebase.native.ts` para Android: Metro elige solo. La sesión queda guardada en el teléfono con AsyncStorage.
-- `juego.ts` ya trae entrar, salir, sesión con rol y equipo, marcadores y misiones en vivo, reclamar misión y abrir venta.
+### 9. Conectar la app Expo (5 min)
+La app ya trae Firebase instalado y su capa de datos (`app\src\datos\`). Solo falta la configuración:
+1. Crea `app\.env.local` con las 6 líneas `EXPO_PUBLIC_FIREBASE_…` de `C:\dev\secretos\firebase.env` (plantilla: `firebase\app-plantilla\env.local.ejemplo.txt`). Está en el `.gitignore` de la app.
+2. En `C:\enfa_4_dev\comercio_asistido\app`: `npm ci` (la primera vez) y `npx expo start -c` (la `-c` limpia la caché para que lea las variables nuevas).
+- Sin `.env.local` la app arranca en modo demostración (datos simulados). Con él, la pantalla de entrada pide correo y contraseña.
 - **Bien si:** entras con una cuenta de equipo y ves los 3 marcadores en 0.
 
-### 10. Conectar el borde (lo hace Claude en el chat de Software)
+### 10. Conectar el borde (ya hecho en `borde\`)
+`borde\src\servicio.ts` abre Firestore con `firebase\borde\conexion.ts` y escribe solo por la bandeja (`borde\datos\borde.sqlite`). Guía y comandos: `borde\LEEME.md`. Lo de abajo es la referencia de cómo se usa el escritor.
 El servicio de borde nunca escribe directo en Firestore: encola en la bandeja y la bandeja envía.
 ```ts
 import { getFirestore } from "firebase-admin/firestore";
