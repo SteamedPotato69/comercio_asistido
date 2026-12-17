@@ -7,6 +7,7 @@ node_modules/
 *.env
 *-firebase-adminsdk-*.json
 secret.yaml
+credenciales.h
 
 # Salidas y bases locales
 */logs/*

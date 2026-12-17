@@ -3,7 +3,9 @@
   "productos": {
     "SIM-P1": { "tiendaId": "barrio", "productoId": "P1" },
     "SIM-P2": { "tiendaId": "barrio", "productoId": "P2" },
-    "SIM-P3": { "tiendaId": "barrio", "productoId": "P3" }
+    "SIM-P3": { "tiendaId": "barrio", "productoId": "P3" },
+    "36F0C705": { "tiendaId": "barrio", "productoId": "P1" },
+    "EA41A702": { "tiendaId": "barrio", "productoId": "P2" }
   },
   "personal": ["SIM-PERSONAL"]
 }

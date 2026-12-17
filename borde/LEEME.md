@@ -24,6 +24,8 @@ Zigbee2MQTT ───┘                    └─ traductor Zigbee (zigbee/bord
 | `tienda/{t}/lora/{d}/lectura` | `{"temperatura_c": 4.2, "entradas": 17}` | Puente LoRa (M-E01) |
 | `tienda/{t}/dispositivo/{d}/estado` | `en_linea` / `caido` (retenido + LWT) | Cada ESP32 |
 
+El firmware de los ESP32, con el cableado y la calibración, está en `firmware/LEEME.md`.
+
 Si se agrega `"sim": true`, el evento queda rotulado como simulado. Detalle en `src/contrato.ts`.
 
 ## Uso

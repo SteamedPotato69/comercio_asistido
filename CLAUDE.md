@@ -12,7 +12,7 @@ Proyecto final del énfasis IV (redes inalámbricas): maqueta de comercio asisti
 - `firebase/`: reglas, índices, `modelo/` (tipos y rutas compartidos por borde y app), `borde/` (escritor + bandeja SQLite), `scripts/`, `semilla/`, `app-plantilla/`. Guía: `firebase/LEEME.md`.
 - `zigbee/`: `borde-zigbee/` (traductor puro, monitor, simulador, herramientas), config de Mosquitto y Zigbee2MQTT, firmware `.ino` de la XIAO. Guía: `zigbee/LEEME.md`.
 - `app/`: Expo SDK 58 + Expo Router. Rutas en `src/app/` (entrar, `(personal)/` misiones·caja·movilidad, tablero, control); datos en `src/datos/` con dos fuentes (`fuente-firebase.ts` y `fuente-demo.ts`, modo demostración sin Firebase); `src/modelo/` es copia de `firebase/modelo/`. Sigue `app/AGENTS.md`: `npx expo install`, nada de editar `ios/`/`android/`.
-- `borde/`: servicio de borde (traductores de estante, caja NFC, baliza BLE y LoRa; motor del juego E7; servicio MQTT → bandeja → Firestore; simulador). Importa por ruta relativa `firebase/borde`, `firebase/modelo` y `zigbee/borde-zigbee/src`. Guía: `borde/LEEME.md`.
+- `borde/`: servicio de borde (traductores de estante, caja NFC, baliza BLE y LoRa; motor del juego E7; servicio MQTT → bandeja → Firestore; simulador) y `firmware/` de los ESP32 (estante y caja NFC). Importa por ruta relativa `firebase/borde`, `firebase/modelo` y `zigbee/borde-zigbee/src`. Guía: `borde/LEEME.md`.
 - `fabricacion/`: `calibracion/` (CAL-0/1/2/3D), `laser/` y `3d/` (cada uno con `gen/` en Python y `out/` generado), `generadores/` (base común), `_referencia/` (plantilla `.xcs`), `fotos/`. Versiones viejas en `_anterior/`.
 
 ## Comandos
@@ -29,6 +29,7 @@ npm test        # node --test, sin internet ni hardware
 Fabricación: `python generar.py` dentro de `fabricacion/laser/gen/` (shapely, rectpack, svgelements, matplotlib) o `fabricacion/3d/gen/` (build123d 0.14). Regeneran `out/` y su `registro_vN.json`.
 
 ## Reglas del proyecto
+- **El repo es público.** Nada de claves, series de equipos ni datos personales en archivos, fotos, commits o PR. Las credenciales de los ESP32 van en `credenciales.h` (ignorado por git).
 - **Secretos nunca en el repo ni en el chat.** Viven en `C:\dev\secretos`; runtime de Zigbee2MQTT y Mosquitto en `C:\dev\zigbee2mqtt` y `C:\dev\mosquitto`.
 - **Reparto:** el usuario pone manos, cuentas, máquinas y aprueba diseños; Claude hace todo lo que es archivo. Las salidas de comandos del usuario llegan a `firebase/logs/` y `zigbee/logs/` (ignorados por git) para que Claude las lea.
 - **Arquitectura:** los dispositivos reportan hechos, el borde interpreta. Solo el borde (Admin SDK) escribe eventos, stock, misiones, puntos y marcadores; `firestore.rules` niega esas escrituras a los clientes. Cada escritura del borde usa id determinista + `create()` (idempotente) y pasa por la bandeja FIFO.

@@ -4,6 +4,8 @@ Escala: cuadrícula de 5 mm, verificada con la XIAO ESP32-C6 (21 × 17,8 mm publ
 y con el gateway Zigbee (60 × 60 mm en su manual; ≈ 62 × 62 en foto).
 Las estimaciones son de foto (±5–10 %, más en piezas altas por perspectiva). Las medidas que valen son las del calibrador. Unidades: mm.
 
+En 02, 03 y 08 se taparon las etiquetas con series y datos de fábrica; los originales no van al repositorio.
+
 | # | Equipo | Estimación desde la foto | Falta con calibrador |
 |---|---|---|---|
 | 01–03 | Router TP-Link Archer C50 (AC1200 doble banda; 9 V 0,85 A) | cuerpo ≈ 115 × 115 mm; 4 antenas ≈ 170–190 mm | frente, fondo, alto sin antenas, largo de antena |

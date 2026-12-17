@@ -42,7 +42,7 @@
       "codigo": "A-E06",
       "nombre": "Sensor de la puerta de entrada",
       "rol": "puerta",
-      "modelo": "ZigBee door/window sensor genérico (probable Tuya TS0203, por confirmar al emparejar)",
+      "modelo": "ZigBee door/window sensor genérico (Tuya TS0203, confirmado al emparejar)",
       "tiendaId": "almacen",
       "alimentacion": "pila de botón",
       "tipoZigbee": "EndDevice"

@@ -115,10 +115,10 @@ Formato: *Como <rol>, quiero <acción>, para <beneficio>*. Cada historia trae cr
 ## 4. Lo que la app necesita fuera de ella (bloqueantes)
 | Pieza | Para qué la necesita la app | Estado (2026-12-13) |
 |---|---|---|
-| **Servicio de borde** (`borde/`): MQTT → traductores (Zigbee, estante, caja NFC, baliza BLE, LoRa) → motor del juego E7 → `EscritorFirestore` + `Bandeja` | Crear y cumplir misiones, puntos, marcadores, líneas NFC, stock y estado de los equipos | **Hecho** `[Claude]`: 19 pruebas, incluida una de punta a punta con los dos simuladores. Falta probarlo con Firebase real |
+| **Servicio de borde** (`borde/`): MQTT → traductores (Zigbee, estante, caja NFC, baliza BLE, LoRa) → motor del juego E7 → `EscritorFirestore` + `Bandeja` | Crear y cumplir misiones, puntos, marcadores, líneas NFC, stock y estado de los equipos | **Hecho** `[Claude]`: 19 pruebas, incluida una de punta a punta con los dos simuladores. En vivo con Firebase desde el 14 dic |
 | El borde **escucha Firestore** (reglas, modo, productos, estantes, ventas abiertas por caja, movimientos) | Saber a qué venta agregar la línea NFC y recalcular el stock | **Hecho**, sin `conteo.registrado` (APP-4 quedó fuera) |
 | **Simulador** de estante, caja NFC, baliza y LoRa (el de Zigbee ya existía) | Demo sin hardware y pruebas de la app | **Hecho**: `npm run simulador` en `borde/` |
-| `firebase/` desplegado (pasos 0–8 de la guía) | Que exista la base, las cuentas y la semilla | Pendiente del usuario |
+| `firebase/` desplegado (pasos 0–8 de la guía) | Que exista la base, las cuentas y la semilla | **Hecho** el 14 dic: 5 cuentas, semilla y 26/26 pruebas en vivo |
 
 ## 5. Hallazgos y decisiones pendientes
 1. **Reglas de `ventas` sin filtro de equipo** (`firestore.rules`): cualquier cuenta `personal` puede cerrar o anular la venta abierta de otro equipo, poner cualquier `total` y agregar o quitar líneas en ella. Propuesta `[Claude]`: exigir `resource.data.equipoId == miEquipo()` en `update` y en las líneas, y que el borde recalcule el total al cerrar (el «venta registrada» ya lo paga el borde).
@@ -141,3 +141,19 @@ Formato: *Como <rol>, quiero <acción>, para <beneficio>*. Cada historia trae cr
 - `zigbee/borde-zigbee/`: `tsc` sin errores; 18/18 pruebas.
 - `borde/`: `tsc` sin errores; 19/19 pruebas (traductores, motor y de punta a punta con broker en memoria y los dos simuladores).
 - `app/`: `tsc` y `expo lint` sin errores. Probada en web en modo demostración: entrar, misiones (reclamar), caja (venta con líneas NFC y cobro), movilidad, tablero a 1366×768 y control. **Sin probar todavía:** contra Firebase real y en Android con Expo Go.
+
+### En vivo, 2026-12-14 (día de la exposición)
+Según `firebase/logs`, `borde/logs` y lo que reportó el usuario:
+- **Firebase:** 26/26 pruebas en vivo; latencia borde → cliente p95 de 157 ms (10 muestras). No se midió sensor → pantalla (NFR1, APP-6.3).
+- **Estante real (T-E01):** de peso a unidades y misiones; dos misiones de reposición cumplidas.
+- **Zigbee real:** movimiento (A-E05, SNZB-03) y puerta (A-E06) generan eventos. Zigbee2MQTT corrió desde la carpeta del curso, sin usuario en Mosquitto.
+- **Caja NFC real (T-E04):** el borde recibió las lecturas, pero como `nfc.desconocida`, porque no se reinició después de agregar los UID a `nfc.json`. Además se desconectó varias veces entre las 16:15 y las 16:20.
+- **App:** en web con cuentas reales y en Android con Expo Go.
+
+**Pendiente si se retoma la maqueta:**
+1. Probar una venta con las etiquetas reales y revisar por qué se desconectaba la caja.
+2. Cerrar Mosquitto con usuarios (`configurar_mosquitto.ps1`). El script busca `C:\Program Files\mosquitto` y ese día no lo encontró ahí.
+3. El simulador de Zigbee no marca sus eventos como simulados.
+4. El borde descarta batería, voltaje y LQI; deberían ir a SQLite (NFR3).
+5. Reglas de `ventas` por equipo (§5, punto 1).
+6. Nombre de P1: en Firestore es «Té en caja»; la etiqueta real quedó en otro producto.
